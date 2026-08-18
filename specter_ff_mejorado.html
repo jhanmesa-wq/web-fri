@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="SPECTER FF - Compra y venta de cuentas de Free Fire y recarga de diamantes.">
+<title>SPECTER FF | Cuentas + Diamantes</title>
+
+<style>
+:root{
+  --black:#050505;
+  --dark:#0b0b0b;
+  --card:#111111;
+  --orange:#ff6b00;
+  --orange2:#ff9800;
+  --white:#fff;
+  --gray:#aaa;
+  --green:#25d366;
+  --border:rgba(255,107,0,.22);
+  --shadow:0 15px 50px rgba(255,107,0,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  color:var(--white);
+  background:
+    radial-gradient(circle at 50% -10%,rgba(255,107,0,.13),transparent 42%),
+    var(--black);
+  font-family:Segoe UI,Arial,sans-serif;
+}
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-5;pointer-events:none}
+a{color:inherit}
+header{
+  position:sticky;top:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 5%;
+  background:rgba(5,5,5,.86);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-size:27px;font-weight:1000;letter-spacing:1px;
+  color:var(--orange);
+  text-shadow:0 0 20px rgba(255,107,0,.55);
+}
+.logo span{color:#fff}
+nav{display:flex;gap:8px}
+nav a{
+  padding:9px 13px;text-decoration:none;font-weight:800;
+  border-radius:8px;transition:.25s;
+}
+nav a:hover{color:var(--orange);background:rgba(255,107,0,.08)}
+.hero{
+  min-height:calc(100vh - 70px);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:90px 5%;text-align:center;
+  background:radial-gradient(circle at center,rgba(255,107,0,.10),transparent 62%);
+}
+.badge{
+  margin-bottom:20px;padding:8px 15px;border:1px solid var(--border);
+  border-radius:999px;background:rgba(255,107,0,.07);
+  color:#ffab69;font-size:13px;font-weight:900;
+}
+.hero h1{
+  max-width:1000px;
+  font-size:clamp(2.4rem,7vw,5.4rem);
+  line-height:1.02;margin-bottom:22px;font-weight:1000;
+  background:linear-gradient(#fff 30%,var(--orange));
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 20px rgba(255,107,0,.22));
+}
+.hero p{
+  max-width:700px;margin-bottom:32px;color:#bbb;
+  font-size:clamp(1rem,2vw,1.18rem);line-height:1.7;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:50px;padding:13px 24px;border-radius:10px;
+  border:1px solid transparent;background:linear-gradient(135deg,var(--orange),var(--orange2));
+  color:#080808;text-decoration:none;font-weight:1000;
+  box-shadow:0 0 22px rgba(255,107,0,.28);
+  transition:.25s;cursor:pointer;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(255,107,0,.42)}
+section{
+  max-width:1250px;margin:auto;padding:90px 5%;position:relative;z-index:2;
+}
+h2{
+  margin-bottom:12px;text-align:center;color:var(--orange);
+  font-size:clamp(2rem,4vw,3rem);
+  text-shadow:0 0 15px rgba(255,107,0,.42);
+}
+.section-description{
+  max-width:680px;margin:0 auto 45px;text-align:center;
+  color:#888;line-height:1.7;
+}
+.cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;
+}
+.card{
+  position:relative;overflow:hidden;text-align:center;
+  padding:30px 24px;border-radius:18px;
+  border:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(145deg,rgba(23,23,23,.95),rgba(8,8,8,.94));
+  backdrop-filter:blur(12px);
+  transition:.3s;
+}
+.card::before{
+  content:"";position:absolute;left:-100%;top:0;width:100%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--orange),transparent);
+  animation:scan 4s linear infinite;
+}
+@keyframes scan{to{left:100%}}
+.card:hover{
+  transform:translateY(-9px);
+  border-color:rgba(255,107,0,.55);
+  box-shadow:var(--shadow);
+}
+.icon{
+  width:68px;height:68px;margin:0 auto 18px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:18px;background:rgba(255,107,0,.08);
+  border:1px solid var(--border);font-size:30px;
+}
+.card h3{color:var(--orange);margin-bottom:14px;font-size:1.3rem}
+.card p{min-height:58px;color:#aaa;line-height:1.65}
+.price{
+  margin:22px 0;font-size:2rem;font-weight:1000;color:#fff;
+}
+.price span{color:var(--orange)}
+.features{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;
+}
+.feature{
+  padding:23px;text-align:center;border-radius:14px;
+  border:1px solid rgba(255,255,255,.06);
+  background:rgba(255,255,255,.025);
+}
+.feature .icon-small{font-size:28px;margin-bottom:8px}
+.feature h3{font-size:1rem;margin-bottom:7px}
+.feature p{color:#888;font-size:.9rem;line-height:1.5}
+.cta{
+  max-width:1050px;margin:20px auto 80px;padding:55px 25px;
+  text-align:center;border:1px solid var(--border);border-radius:22px;
+  background:radial-gradient(circle,rgba(255,107,0,.12),rgba(15,15,15,.92));
+  box-shadow:0 20px 70px rgba(0,0,0,.4);
+}
+.cta h2{margin-bottom:12px}
+.cta p{max-width:650px;margin:0 auto 25px;color:#999;line-height:1.7}
+footer{
+  padding:32px 5%;border-top:1px solid #1d1d1d;
+  text-align:center;color:#666;font-size:.9rem;line-height:1.7;
+}
+footer strong{color:var(--orange)}
+.float-wsp{
+  position:fixed;right:20px;bottom:20px;z-index:9999;
+  width:62px;height:62px;display:flex;align-items:center;justify-content:center;
+  border-radius:50%;background:var(--green);color:#fff;text-decoration:none;
+  font-size:30px;box-shadow:0 0 22px rgba(37,211,102,.55);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:650px){
+  header{padding:13px 4%}
+  .logo{font-size:22px}
+  nav{gap:0}
+  nav a{padding:8px;font-size:12px}
+  .hero{min-height:auto;padding:90px 5%}
+  .hero h1{font-size:clamp(2.1rem,11vw,3.2rem)}
+  section{padding:70px 5%}
+  .cards{grid-template-columns:1fr}
+  .btn{width:100%}
+  .float-wsp{width:58px;height:58px;right:15px;bottom:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header>
+  <div class="logo">SPECTER<span>FF</span></div>
+  <nav aria-label="Navegación">
+    <a href="#cuentas">Cuentas</a>
+    <a href="#diamantes">Diamantes</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="badge">🔥 SPECTER FF • ATENCIÓN DIRECTA</div>
+  <h1>COMPRA Y VENTA DE CUENTAS FF</h1>
+  <p>Compra cuentas, vende la tuya o solicita una recarga de diamantes. Consulta disponibilidad y precios directamente por WhatsApp.</p>
+  <a href="#cuentas" class="btn">🎮 VER OPCIONES</a>
+</section>
+
+<section id="cuentas" class="reveal">
+  <h2>CUENTAS EN VENTA</h2>
+  <p class="section-description">Elige una categoría y consulta la disponibilidad actual antes de realizar cualquier operación.</p>
+
+  <div class="cards">
+    <article class="card">
+      <div class="icon">👑</div>
+      <h3>CUENTAS LEGENDARIAS</h3>
+      <p>Nivel 70+ | 20+ Skins Evolutivas | Pase Élite Completo</p>
+      <div class="price">$100 <span>USD+</span></div>
+      <a href="#" class="btn whatsapp-btn" data-message="Hola SPECTER FF 👋%0AQuiero comprar una CUENTA LEGENDARIA de $100 USD+.">COMPRAR AHORA</a>
+    </article>
+
+    <article class="card">
+      <div class="icon">🎮</div>
+      <h3>CUENTAS PROS</h3>
+      <p>Nivel 50+ | 10+ Skins Evolutivas | Coleccionista</p>
+      <div class="price">$50 <span>USD+</span></div>
+      <a href="#" class="btn whatsapp-btn" data-message="Hola SPECTER FF 👋%0AQuiero comprar una CUENTA PRO de $50 USD+.">COMPRAR AHORA</a>
+    </article>
+
+    <article class="card">
+      <div class="icon">💰</div>
+      <h3>VENDO MI CUENTA</h3>
+      <p>¿Quieres vender tu cuenta? Solicita una cotización.</p>
+      <div class="price"><span>COTIZACIÓN</span></div>
+      <a href="#" class="btn whatsapp-btn" data-message="Hola SPECTER FF 👋%0AQuiero VENDER mi cuenta de Free Fire. Quisiera una cotización.">COTIZAR AHORA</a>
+    </article>
+  </div>
+</section>
+
+<section id="diamantes" class="reveal">
+  <h2>RECARGA DE DIAMANTES</h2>
+  <p class="section-description">Selecciona tu paquete y envía tu ID de Free Fire por WhatsApp para consultar la recarga.</p>
+
+  <div class="cards">
+    <article class="card">
+      <div class="icon">💎</div>
+      <h3>310 DIAMANTES</h3>
+      <div class="price"><span>S/12</span></div>
+      <a href="#" class="btn whatsapp-btn" data-message="Hola SPECTER FF 👋%0AQuiero recargar 310 Diamantes.%0AMi ID de Free Fire es: ">RECARGAR</a>
+    </article>
+
+    <article class="card">
+      <div class="icon">💎</div>
+      <h3>520 DIAMANTES</h3>
+      <div class="price"><span>S/20</span></div>
+      <a href="#" class="btn whatsapp-btn" data-message="Hola SPECTER FF 👋%0AQuiero recargar 520 Diamantes.%0AMi ID de Free Fire es: ">RECARGAR</a>
+    </article>
+
+    <article class="card">
+      <div class="icon">💎</div>
+      <h3>1060 DIAMANTES</h3>
+      <div class="price"><span>S/40</span></div>
+      <a href="#" class="btn whatsapp-btn" data-message="Hola SPECTER FF 👋%0AQuiero recargar 1060 Diamantes.%0AMi ID de Free Fire es: ">RECARGAR</a>
+    </article>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>¿POR QUÉ SPECTER FF?</h2>
+  <div class="features">
+    <div class="feature"><div class="icon-small">⚡</div><h3>ATENCIÓN RÁPIDA</h3><p>Contacto directo para consultas.</p></div>
+    <div class="feature"><div class="icon-small">🔒</div><h3>INFORMACIÓN CLARA</h3><p>Consulta precio y disponibilidad.</p></div>
+    <div class="feature"><div class="icon-small">💎</div><h3>RECARGAS</h3><p>Diferentes paquetes de diamantes.</p></div>
+    <div class="feature"><div class="icon-small">🎮</div><h3>FREE FIRE</h3><p>Servicio orientado a jugadores.</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="cta">
+    <h2>¿NECESITAS INFORMACIÓN?</h2>
+    <p>Escríbenos directamente por WhatsApp para consultar cuentas, diamantes, precios o disponibilidad.</p>
+    <a href="#" class="btn whatsapp-btn" data-message="Hola SPECTER FF 👋%0AQuiero información sobre sus cuentas y recargas.">💬 HABLAR POR WHATSAPP</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 <strong>SPECTER FF</strong> | No afiliado a Garena.</p>
+  <p>Venta entre jugadores.</p>
+</footer>
+
+<a href="#" class="float-wsp whatsapp-btn" data-message="Hola SPECTER FF 👋%0AQuiero información, por favor." aria-label="Contactar por WhatsApp">💬</a>
+
+<script>
+"use strict";
+
+/* =========================
+   CONFIGURACIÓN CENTRAL
+========================= */
+const WHATSAPP_NUMBER = "51987654321";
+
+/* =========================
+   WHATSAPP
+========================= */
+document.querySelectorAll(".whatsapp-btn").forEach(button => {
+  button.addEventListener("click", event => {
+    event.preventDefault();
+
+    const message = button.dataset.message || "";
+    const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${message}`;
+
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+});
+
+/* =========================
+   CANVAS OPTIMIZADO
+========================= */
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d", {alpha:true});
+
+let width = 0;
+let height = 0;
+let particles = [];
+let animationId = 0;
+let lastFrame = 0;
+
+function resizeCanvas(){
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  width = window.innerWidth;
+  height = window.innerHeight;
+
+  canvas.width = Math.floor(width * dpr);
+  canvas.height = Math.floor(height * dpr);
+
+  canvas.style.width = `${width}px`;
+  canvas.style.height = `${height}px`;
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  const amount = width < 600 ? 28 : 60;
+
+  particles = Array.from({length:amount}, () => ({
+    x:Math.random() * width,
+    y:Math.random() * height,
+    r:Math.random() * 3 + 1,
+    speed:Math.random() * .75 + .25,
+    drift:(Math.random() - .5) * .25,
+    opacity:Math.random() * .45 + .12
+  }));
+}
+
+function animate(timestamp = 0){
+  if(timestamp - lastFrame < 30){
+    animationId = requestAnimationFrame(animate);
+    return;
+  }
+
+  lastFrame = timestamp;
+
+  ctx.clearRect(0,0,width,height);
+
+  for(const p of particles){
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI * 2);
+    ctx.fillStyle = `rgba(255,107,0,${p.opacity})`;
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = "#ff8c00";
+    ctx.fill();
+
+    p.y += p.speed;
+    p.x += p.drift;
+
+    if(p.y > height + 10){
+      p.y = -10;
+      p.x = Math.random() * width;
+    }
+
+    if(p.x > width + 10) p.x = -10;
+    if(p.x < -10) p.x = width + 10;
+  }
+
+  animationId = requestAnimationFrame(animate);
+}
+
+/* =========================
+   REVEAL
+========================= */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+/* =========================
+   VISIBILITY
+========================= */
+document.addEventListener("visibilitychange", () => {
+  if(document.hidden){
+    cancelAnimationFrame(animationId);
+  }else{
+    lastFrame = 0;
+    animate();
+  }
+});
+
+/* =========================
+   INICIO
+========================= */
+resizeCanvas();
+animate();
+
+let resizeTimer = null;
+
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(resizeCanvas,150);
+});
+</script>
+
+</body>
+</html>
